@@ -80,6 +80,90 @@ sequenceDiagram
 
 ---
 
+## 🔍 全流程输入与输出展示
+
+### 1. 数据准备与均衡去重阶段（Input → Output）
+
+- **输入**：`OpenSearch-VL/Search-VL-RL-8K/rl_data.parquet`（`7,992` 条原始记录，含 `question`、`answer`、`images`、`dataset`）
+- **输出**：
+```json
+{
+  "total_input": 7992,
+  "selected_count": 32,
+  "per_dataset": {
+    "WebQA": 4, "demo_1k": 4, "new_fvqa": 4, "new_livevqa": 4,
+    "palace": 4, "wiki_en": 4, "wiki_zh": 4, "wikiart": 4
+  },
+  "rejected": { "duplicate_question": 1160 }
+}
+```
+
+### 2. 多轮多模态工具调用与 Fatal-Aware RLOO 完整轨迹示例
+
+<details>
+<summary><b>点击展开：完整多模态输入 → 多轮工具交互（crop / text_search）→ Fatal-Aware RLOO 奖励与梯度输出</b></summary>
+
+**阶段 A：多模态输入（Image + Prompt）**
+```text
+[System] You are an autonomous Visual Investigation Agent...
+[User]   <image: img_1 (640x480)> Question: In what year did this bridge open?
+```
+
+**阶段 B：多轮交互轨迹（含裁剪图像回灌 VLM）**
+```text
+[Turn 1 - Assistant | loss_mask=1]
+<think>The roadside sign in the upper-left holds the landmark name. Let's crop it first.</think>
+<tool_call>{"name": "crop", "arguments": {"image": "img_1", "x": 40, "y": 60, "width": 220, "height": 120}}</tool_call>
+
+[Turn 1 - Tool Observation | loss_mask=0]
+<tool_response>
+<image: img_2 (220x120)> Image cropped successfully. New image ID: img_2.
+</tool_response>
+
+[Turn 2 - Assistant | loss_mask=1]
+<think>Now the sign reads "Kessock Bridge". Let's search its opening year.</think>
+<tool_call>{"name": "text_search", "arguments": {"q": "Kessock Bridge opening year"}}</tool_call>
+
+[Turn 2 - Tool Observation | loss_mask=0]
+<tool_response>
+[Passage 1] Title: Kessock Bridge - Wikipedia | Summary: The Kessock Bridge opened in 1982...
+</tool_response>
+
+[Turn 3 - Assistant | loss_mask=1]
+<think>Verified opening year from retrieved evidence.</think>
+<response>The bridge opened in \boxed{1982}.</response>
+```
+
+**阶段 C：复合奖励与 Fatal-Aware RLOO + Dual-Clip PPO 对比输出**
+```json
+{
+  "extracted_answer": "1982",
+  "group_rollouts": [
+    {"id": 0, "type": "Clean Multi-Turn Success", "kept_tokens": "12/12", "R": 0.980, "vanilla_RLOO": "+0.923", "fatal_RLOO": "+0.923"},
+    {"id": 1, "type": "Valid Prefix + K=3 Fatal Cascade", "kept_tokens": "8/20 (fatal_idx=2)", "R": 0.130, "vanilla_RLOO": "-0.210", "fatal_RLOO": "+0.000 (clamped)"},
+    {"id": 2, "type": "Step-0 Fatal Cascade (Hard Mask)", "kept_tokens": "0/12 (fatal_idx=0)", "R": 0.000, "vanilla_RLOO": "-0.383", "fatal_RLOO": "-0.383"},
+    {"id": 3, "type": "Single Error Recovery + Wrong Ans", "kept_tokens": "12/12", "R": 0.040, "vanilla_RLOO": "-0.330", "fatal_RLOO": "-0.330"}
+  ],
+  "ppo_loss": 0.0490,
+  "traj1_prefix_grad_vanilla": 0.0487,
+  "traj1_prefix_grad_fatal_aware": 0.0000
+}
+```
+
+</details>
+
+### 3. 云端 AutoDL 真实图片实测输出（`WebQA` 验证样例）
+
+- **输入**：真实图片 `images/001631.png`（`287×384`）+ 问题 *“The sign for Johnny's Creole Kitchen features a fish wearing what on its head?”*
+- **模型输出**：
+```text
+<think> To determine what the fish is wearing on its head, I'll need to inspect the sign closely. </think>
+<response> The fish on the sign for Johnny's Creole Kitchen is wearing a top hat. </response>
+```
+- **评测指标输出**（`summary_fatal_aware.json` / `results_report.md`）：`accuracy = 1.00`，`format = 1.00`，并将输入图持久化保存至 `visual_cases/after_fatal_aware_00_input.png`。
+
+---
+
 ## 📊 云端实测成果（AutoDL RTX 4090D 24GB）
 
 在 AutoDL `RTX 4090D (24GB)` 上基于 `Qwen/Qwen2.5-VL-3B-Instruct`（LoRA `r=16`，`G=4`，16 steps）与 **100% 真实图片**（`Search-VL-SFT-36K/wiki_en` + `Search-VL-RL-8K/images.zip`）完成实测（完整记录见 [results/autodl_4090d_report.md](results/autodl_4090d_report.md)）：
