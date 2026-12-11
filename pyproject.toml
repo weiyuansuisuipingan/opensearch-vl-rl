@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensearch-vl-rl"
+version = "0.1.0"
+description = "Single-GPU Multimodal Agentic RL (SFT Cold-Start -> Fatal-Aware RLOO + Dual-Clip PPO) based on OpenSearch-VL & PyTRIO"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2.0",
+    "transformers>=4.45.0",
+    "peft>=0.12.0",
+    "pillow>=10.0.0",
+    "numpy>=1.26.0",
+    "pyarrow>=15.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+cloud = ["datasets>=3.0.0", "modelscope>=1.18.0", "accelerate>=0.34.0", "huggingface_hub>=0.25.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "scripts"]
+testpaths = ["tests"]

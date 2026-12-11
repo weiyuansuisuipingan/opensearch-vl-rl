@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Training artifacts & downloaded datasets/models
+outputs/
+models/
+checkpoints/
+data/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.parquet
+*.zip
+*.log
+*.jsonl.bak
+
+# Environment & IDE
+.env
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
