@@ -36,6 +36,8 @@
 
 ### 系统架构
 
+![OpenSearch-VL-RL 系统架构图](assets/architecture_pipeline.png)
+
 ```mermaid
 flowchart LR
     Q["🖼️ 真实图像 + 多跳问题"] --> R["🤖 VLM 多轮推理 (Qwen2.5-VL-3B + LoRA)"]
@@ -82,7 +84,11 @@ sequenceDiagram
 
 ## 🔍 全流程输入与输出展示
 
-### 1. 数据准备与均衡去重阶段（Input → Output）
+### 1. 多模态视觉工具处理前后对比（`Input → crop → sharpen → <response>`）
+
+![视觉工具处理前后对比](assets/visual_tool_comparison.png)
+
+### 2. 数据准备与均衡去重阶段（Input → Output）
 
 - **输入**：`OpenSearch-VL/Search-VL-RL-8K/rl_data.parquet`（`7,992` 条原始记录，含 `question`、`answer`、`images`、`dataset`）
 - **输出**：
@@ -98,7 +104,7 @@ sequenceDiagram
 }
 ```
 
-### 2. 多轮多模态工具调用与 Fatal-Aware RLOO 完整轨迹示例
+### 3. 多轮多模态工具调用与 Fatal-Aware RLOO 完整轨迹示例
 
 <details>
 <summary><b>点击展开：完整多模态输入 → 多轮工具交互（crop / text_search）→ Fatal-Aware RLOO 奖励与梯度输出</b></summary>
@@ -152,7 +158,7 @@ sequenceDiagram
 
 </details>
 
-### 3. 云端 AutoDL 真实图片实测输出（`WebQA` 验证样例）
+### 4. 云端 AutoDL 真实图片实测输出（`WebQA` 验证样例）
 
 - **输入**：真实图片 `images/001631.png`（`287×384`）+ 问题 *“The sign for Johnny's Creole Kitchen features a fish wearing what on its head?”*
 - **模型输出**：
