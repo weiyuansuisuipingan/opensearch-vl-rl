@@ -1,0 +1,16 @@
+{"step": 1, "mode": "fatal_aware", "dataset": "WebQA", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 2, "equal_rewards": true, "elapsed_s": 10.1}
+{"step": 2, "mode": "fatal_aware", "dataset": "demo_1k", "loss": -0.10693359375, "mean_reward": 0.16060822047992396, "mean_format": 0.5, "correct_count": 0, "fatal_count": 2, "equal_rewards": false, "elapsed_s": 19.92}
+{"step": 3, "mode": "fatal_aware", "dataset": "new_fvqa", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.25, "correct_count": 0, "fatal_count": 2, "equal_rewards": true, "elapsed_s": 8.9}
+{"step": 4, "mode": "fatal_aware", "dataset": "new_livevqa", "loss": 0.00048828125, "mean_reward": 0.2, "mean_format": 0.25, "correct_count": 4, "fatal_count": 0, "equal_rewards": false, "elapsed_s": 7.23}
+{"step": 5, "mode": "fatal_aware", "dataset": "palace", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 0, "equal_rewards": true, "elapsed_s": 10.08}
+{"step": 6, "mode": "fatal_aware", "dataset": "wiki_en", "loss": -0.012451171875, "mean_reward": 0.018666666666666668, "mean_format": 0.25, "correct_count": 0, "fatal_count": 2, "equal_rewards": false, "elapsed_s": 17.23}
+{"step": 7, "mode": "fatal_aware", "dataset": "wiki_zh", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 3, "equal_rewards": true, "elapsed_s": 18.41}
+{"step": 8, "mode": "fatal_aware", "dataset": "wikiart", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 4, "equal_rewards": true, "elapsed_s": 26.4}
+{"step": 9, "mode": "fatal_aware", "dataset": "WebQA", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 2, "equal_rewards": true, "elapsed_s": 15.46}
+{"step": 10, "mode": "fatal_aware", "dataset": "demo_1k", "loss": -0.037353515625, "mean_reward": 0.05591397849462365, "mean_format": 0.25, "correct_count": 0, "fatal_count": 2, "equal_rewards": false, "elapsed_s": 23.27}
+{"step": 11, "mode": "fatal_aware", "dataset": "new_fvqa", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 1, "equal_rewards": true, "elapsed_s": 17.03}
+{"step": 12, "mode": "fatal_aware", "dataset": "new_livevqa", "loss": -0.02947998046875, "mean_reward": 0.04412811387900356, "mean_format": 0.25, "correct_count": 0, "fatal_count": 2, "equal_rewards": false, "elapsed_s": 17.41}
+{"step": 13, "mode": "fatal_aware", "dataset": "palace", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 2, "equal_rewards": true, "elapsed_s": 8.8}
+{"step": 14, "mode": "fatal_aware", "dataset": "wiki_en", "loss": -0.0257568359375, "mean_reward": 0.0776470588235294, "mean_format": 0.25, "correct_count": 0, "fatal_count": 1, "equal_rewards": false, "elapsed_s": 21.17}
+{"step": 15, "mode": "fatal_aware", "dataset": "wiki_zh", "loss": 0.0, "mean_reward": 0.0, "mean_format": 0.0, "correct_count": 0, "fatal_count": 3, "equal_rewards": true, "elapsed_s": 5.32}
+{"step": 16, "mode": "fatal_aware", "dataset": "wikiart", "loss": -0.04638671875, "mean_reward": 0.13999999999999999, "mean_format": 0.25, "correct_count": 0, "fatal_count": 1, "equal_rewards": false, "elapsed_s": 19.14}

@@ -1,0 +1,43 @@
+{
+  "mode": "vanilla",
+  "mock": false,
+  "model_path": "/root/autodl-tmp/models/Qwen2.5-VL-3B-Instruct",
+  "init_adapter": "/root/autodl-tmp/outputs/opensearch_vl_full/checkpoint_sft",
+  "train_steps": 16,
+  "selection_report": {
+    "total_input": 7992,
+    "selected_count": 32,
+    "per_dataset": {
+      "WebQA": 4,
+      "demo_1k": 4,
+      "new_fvqa": 4,
+      "new_livevqa": 4,
+      "palace": 4,
+      "wiki_en": 4,
+      "wiki_zh": 4,
+      "wikiart": 4
+    },
+    "rejected": {
+      "duplicate_question": 1160
+    }
+  },
+  "eval_before": {
+    "tag": "before_rl",
+    "n_eval": 16,
+    "real_images": 16,
+    "avg_accuracy": 0.15168677682222304,
+    "avg_format": 0.125,
+    "avg_tool_calls": 0.0,
+    "fatal_rate": 0.375
+  },
+  "eval_after": {
+    "tag": "after_vanilla",
+    "n_eval": 16,
+    "real_images": 16,
+    "avg_accuracy": 0.18861688728400589,
+    "avg_format": 0.25,
+    "avg_tool_calls": 0.0,
+    "fatal_rate": 0.375
+  },
+  "zero_variance_ratio": 0.3125
+}

@@ -180,6 +180,16 @@ sequenceDiagram
 | **SFT + Vanilla RLOO** | `16/16 (100%)` | **`0.1886`（+24.3%）** | **`0.250`（×2）** | `0.375` | `0.312` |
 | **SFT + Fatal-Aware RLOO** | `16/16 (100%)` | **`0.1830`（+20.6%）** | **`0.250`（×2）** | **`0.312`（最低）** | `0.562` |
 
+### 训练曲线与验证对比
+
+![AutoDL 4090D 训练曲线与验证对比](assets/training_curves.png)
+
+### 真实图片实测案例（AutoDL 持有集抽样）
+
+![AutoDL 真实图片实测案例](assets/real_eval_cases.png)
+
+> 完整实验产物已归档至 [`results/`](results/)：`results_report.md`、`summary_sft.json`、`summary_vanilla.json`、`summary_fatal_aware.json`、`metrics_sft.jsonl`、`metrics_vanilla.jsonl`、`metrics_fatal_aware.jsonl`、`eval_trajectories_after_fatal_aware.json`（全部 48 张真实图片评测可视化已保存在本地 `outputs/autodl_full/visual_cases/`）。
+
 ---
 
 ## 🚀 快速开始

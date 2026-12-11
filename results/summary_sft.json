@@ -1,0 +1,13 @@
+{
+  "stage": "sft",
+  "mock": false,
+  "model_path": "/root/autodl-tmp/models/Qwen2.5-VL-3B-Instruct",
+  "checkpoint_dir": "/root/autodl-tmp/outputs/opensearch_vl_full/checkpoint_sft",
+  "num_selected": 80,
+  "trained_steps": 1,
+  "skipped": 59,
+  "initial_loss": 1.4296875,
+  "final_loss": 1.4296875,
+  "avg_loss_first10": 1.4296875,
+  "avg_loss_last10": 1.4296875
+}
