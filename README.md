@@ -36,7 +36,7 @@
 
 ### 系统架构
 
-![OpenSearch-VL-RL 系统架构图](assets/architecture_pipeline.png)
+![OpenSearch-VL-RL 中文系统架构图](assets/architecture_pipeline_zh.jpg)
 
 ```mermaid
 flowchart LR
